@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitChord</title>
+<body style="font:20px sans-serif;text-align:center;padding:40px">
+<p><a id="app">Open in BitChord</a></p>
+<p><a id="yt">Play on YouTube Music</a></p>
+<p><a href="https://github.com/Tejas-ma/BitChord/releases/latest">Get BitChord</a></p>
+<script>
+const v = new URLSearchParams(location.search).get('v') || '';
+if (/^[\w-]{11}$/.test(v)) {
+  document.getElementById('app').href = 'bitchord://track/' + v;
+  document.getElementById('yt').href = 'https://music.youtube.com/watch?v=' + v;
+} else document.body.textContent = 'Invalid link';
+</script>
