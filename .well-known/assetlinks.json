@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.music.bitchord",
+    "sha256_cert_fingerprints": ["51:69:F3:FB:FC:AB:CB:ED:8B:17:06:BA:16:B1:56:23:D4:11:E2:60:20:D9:E7:36:C1:8F:97:C6:56:15:0D:8E"]
+  }
+}]
