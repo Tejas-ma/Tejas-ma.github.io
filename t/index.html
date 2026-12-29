@@ -1,15 +1,40 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Listen on BitChord 🎵">
 <title>BitChord</title>
-<body style="font:20px sans-serif;text-align:center;padding:40px">
-<p><a id="app">Open in BitChord</a></p>
-<p><a id="yt">Play on YouTube Music</a></p>
-<p><a href="https://github.com/Tejas-ma/BitChord/releases/latest">Get BitChord</a></p>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#2b1055,#0b0b12);color:#fff;font:17px system-ui,sans-serif;text-align:center}
+main{width:min(88vw,360px);padding:24px 0}
+img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;box-shadow:0 20px 50px #0008}
+h1{font-size:24px;text-transform:capitalize}
+a{display:block;margin:10px 0;padding:14px;border-radius:99px;background:#ffffff1a;color:#fff;text-decoration:none}
+#app{background:#fff;color:#000;font-weight:700}
+</style>
+<main>
+<img id="art" alt="">
+<h1 id="name">Shared song</h1>
+<a id="app">Open in BitChord</a>
+<a id="yt">YouTube Music</a>
+<a id="sp" hidden>Search on Spotify</a>
+<a id="am" hidden>Search on Apple Music</a>
+<a href="https://github.com/Tejas-ma/BitChord/releases/latest">Get BitChord</a>
+</main>
 <script>
-const v = new URLSearchParams(location.search).get('v') || '';
+const $ = id => document.getElementById(id);
+const p = new URLSearchParams(location.search);
+const v = p.get('v') || '';
+const song = (p.get('song') || '').replace(/-/g, ' ');
 if (/^[\w-]{11}$/.test(v)) {
-  document.getElementById('app').href = 'bitchord://track/' + v;
-  document.getElementById('yt').href = 'https://music.youtube.com/watch?v=' + v;
-} else document.body.textContent = 'Invalid link';
+  $('art').src = `https://i.ytimg.com/vi/${v}/hqdefault.jpg`;
+  $('app').href = 'bitchord://track/' + v;
+  $('yt').href = 'https://music.youtube.com/watch?v=' + v;
+  if (song) {
+    const q = encodeURIComponent(song);
+    $('name').textContent = song;
+    $('sp').href = 'https://open.spotify.com/search/' + q;
+    $('am').href = 'https://music.apple.com/search?term=' + q;
+    $('sp').hidden = $('am').hidden = false;
+  }
+} else document.querySelector('main').textContent = 'Invalid link';
 </script>
