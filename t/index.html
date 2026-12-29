@@ -1,34 +1,36 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:title" content="Listen on BitChord 🎵">
 <title>BitChord</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(-45deg,#12002f,#4a126b,#0b3b5c,#0b0b12);background-size:400% 400%;animation:bg 12s ease infinite;color:#fff;font:17px system-ui,sans-serif;text-align:center}
-main{width:min(86vw,340px);padding:24px 0}
-#art{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;box-shadow:0 20px 60px #000a;animation:float 4s ease-in-out infinite}
-h1{font-size:24px;text-transform:capitalize}
-.eq{height:28px;display:flex;gap:5px;justify-content:center;align-items:flex-end;margin-bottom:14px}
-.eq i{width:5px;height:100%;background:#fff;border-radius:3px;transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
-.eq i:nth-child(2n){animation-delay:-.6s}.eq i:nth-child(3n){animation-delay:-.3s}
-a{display:flex;gap:10px;justify-content:center;align-items:center;margin:11px 0;padding:14px;border-radius:99px;color:#fff;text-decoration:none;font-weight:700}
-a:active{transform:scale(.96)}
+:root{color-scheme:light dark;--bg:#fef7ff;--card:#f3edf7;--on:#1d1b20;--muted:#49454f;--pri:#6750a4;--onpri:#fff;--line:#79747e;--glow:#eaddff}
+@media (prefers-color-scheme:dark){:root{--bg:#141218;--card:#211f26;--on:#e6e0e9;--muted:#cac4d0;--pri:#d0bcff;--onpri:#381e72;--line:#938f99;--glow:#4f378b}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at top,var(--glow),var(--bg) 65%);color:var(--on);font:16px 'Roboto Flex',system-ui,sans-serif}
+main{width:100%;max-width:400px;padding:20px;background:var(--card);border-radius:28px;box-shadow:0 8px 30px #0003;text-align:center;animation:in .5s cubic-bezier(.2,0,0,1)}
+#art{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px}
+small{display:block;margin-top:18px;color:var(--muted);font-weight:500}
+h1{margin:4px 0 18px;font-size:28px;text-transform:capitalize;overflow-wrap:anywhere}
+a{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;margin-top:10px;border-radius:28px;text-decoration:none;font-weight:600;transition:border-radius .2s,filter .2s}
+a:hover{filter:brightness(1.1)}
+a:active{border-radius:16px}
 a[hidden]{display:none}
 a img{width:24px;height:24px}
-#app{background:#fff;color:#12002f}
-#yt{background:#f00}
+#app{background:var(--pri);color:var(--onpri)}
+#yt{background:#f00;color:#fff}
 #sp{background:#1db954;color:#000}
-#am{background:linear-gradient(90deg,#fa233b,#fb5c74)}
-#get{border:1px solid #fff6}
-@keyframes bg{50%{background-position:100% 50%}}
-@keyframes float{50%{transform:translateY(-10px)}}
-@keyframes eq{from{transform:scaleY(.2)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#am{background:#fa243c;color:#fff}
+#get{border:1px solid var(--line);color:var(--on)}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <main>
-<img id="art" alt="">
-<h1 id="name">Shared song</h1>
-<div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<img id="art" alt="Cover art">
+<small>Shared with BitChord</small>
+<h1 id="name">A song for you</h1>
 <a id="app"><img src="../icons/bitchord.png" alt="" onerror="this.remove()">Open in BitChord</a>
 <a id="yt"><img src="../icons/youtube-music.png" alt="" onerror="this.remove()">YouTube Music</a>
 <a id="sp" hidden><img src="../icons/spotify.png" alt="" onerror="this.remove()">Search on Spotify</a>
@@ -53,3 +55,4 @@ if (/^[\w-]{11}$/.test(v)) {
   }
 } else document.querySelector('main').textContent = 'Invalid link';
 </script>
+</html>
